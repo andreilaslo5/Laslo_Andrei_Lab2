@@ -6,7 +6,10 @@ namespace Laslo_Andrei_Lab2.Models
 {
     public class Book
     {
-        public int Id { get; set; }
+        [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int Id{ get; set; }
+
         [Display(Name = "Book Title")]
         public string Title { get; set; }
         
@@ -18,5 +21,9 @@ namespace Laslo_Andrei_Lab2.Models
         public Publisher? Publisher { get; set; }
         public int? AuthorID { get; set; }
         public Author? Author { get; set; }
+        public ICollection<Borrowing>? Borrowings { get; set; }
+
+        public ICollection<BookCategory>? BookCategories { get; set; }
+
     }
 }
